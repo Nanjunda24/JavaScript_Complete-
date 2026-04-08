@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+</head>
+<body>
+    <h1 id="title">Welcome to DOM</h1>
+    <p class="content">This is a paragraph.</p>
+    <button onclick="changeText()">Click Me</button>
+    <div id="output"></div>
+
+    <script>
+        // Accessing Elements
+        let heading = document.getElementById("title");
+        console.log("Heading:", heading.innerHTML);
+
+        // Modifying Content
+        heading.textContent = "DOM Manipulation Example";
+
+        // Adding New Element
+        let newPara = document.createElement("p");
+        newPara.textContent = "This is a new paragraph.";
+        document.body.appendChild(newPara);
+
+        // Changing Style
+        newPara.style.color = "blue";
+        newPara.style.fontSize = "18px";
+
+        // Removing Element
+        setTimeout(() => {
+            document.body.removeChild(newPara);
+        }, 10000);
+
+        // Handling Events
+        function changeText() {
+            heading.textContent = "You clicked the button!";
+            heading.style.color = "dodgerblue";
+        }
+
+        // Looping through Elements
+        let paragraphs = document.querySelectorAll("p");
+        paragraphs.forEach(p => {
+            console.log(p.textContent);
+        });
+
+        // Using insertBefore
+        let newDiv = document.createElement("div");
+        newDiv.textContent = "Inserted before paragraph.";
+        document.body.insertBefore(newDiv, paragraphs[0]);
+    </script>
+</body>
+</html>
